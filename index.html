@@ -49,6 +49,17 @@
     .no{
       background:#f1f5f9; color:#0f172a;
     }
+
+    /* Chi photo (hidden until Yes) */
+    #chiPic{
+      display:none;
+      margin:16px auto 0;
+      width:220px;
+      max-width:70%;
+      border-radius:18px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.18);
+    }
+
     .sig{
       margin-top: 18px;
       font-size: 14px;
@@ -71,7 +82,7 @@
   <div class="card" id="card">
     <div class="heart">💗</div>
     <h1>Hey Princess…</h1>
-    <p>I’ve got one important question  and even if you try to click no it wont work 😌</p>
+    <p>I’ve got one important question and even if you try to click no it wont work 😌</p>
     <div class="question" id="q">Will you be my Valentine?</div>
 
     <div class="btns">
@@ -79,41 +90,51 @@
       <button class="no" id="noBtn">No 🙃</button>
     </div>
 
+    <!-- Photo shows after she clicks Yes -->
+    <img id="chiPic" src="./chi.jpeg" alt="Chi" />
+
     <div class="sig">— Chi</div>
     <div class="note" id="note"></div>
   </div>
 
-<script>
-  const noBtn = document.getElementById('noBtn');
-  const yesBtn = document.getElementById('yesBtn');
-  const note = document.getElementById('note');
-  const q = document.getElementById('q');
-  const chiPic = document.getElementById('chiPic');
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const note = document.getElementById('note');
+    const q = document.getElementById('q');
+    const chiPic = document.getElementById('chiPic');
 
-  function moveNo() {
-    const x = (Math.random() * 260) - 130; // -130 to +130
-    const y = (Math.random() * 160) - 80;  // -80 to +80
-    noBtn.style.transform = `translate(${x}px, ${y}px)`;
-    note.textContent = "Nice try diddy 😌";
-  }
+    function moveNo() {
+      // Random move but keep it reasonable so it stays near the card
+      const x = (Math.random() * 260) - 130; // -130 to +130
+      const y = (Math.random() * 160) - 80;  // -80 to +80
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      note.textContent = "Nice try 😌";
+    }
 
-  noBtn.addEventListener('mouseenter', moveNo);
+    // Desktop hover
+    noBtn.addEventListener('mouseenter', moveNo);
 
-  noBtn.addEventListener('touchstart', (e) => {
-    e.preventDefault();
-    moveNo();
-  }, { passive: false });
+    // Mobile touch (tap/press)
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNo();
+    }, { passive: false });
 
-  noBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    moveNo();
-  });
+    // If they click anyway, still move
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveNo();
+    });
 
-  yesBtn.addEventListener('click', () => {
-    q.textContent = "YAYYY 😍💐";
-    note.textContent = "Screenshot this and send it to me 😏";
-    noBtn.style.display = "none";
-    yesBtn.textContent = "Best decision 💖";
-    chiPic.style.display = "block";
-  });
-</script>
+    yesBtn.addEventListener('click', () => {
+      q.textContent = "YAYYY 😍💐";
+      note.textContent = "Screenshot this and send it to me 😏";
+      noBtn.style.display = "none";
+      yesBtn.textContent = "Best decision 💖";
+      chiPic.style.display = "block";
+    });
+  </script>
+</body>
+</html>
+
