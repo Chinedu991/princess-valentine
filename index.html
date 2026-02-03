@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>💌 Princess</title>
+  <style>
+    :root { --card: #ffffff; --text:#0f172a; --muted:#475569; }
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(circle at 20% 20%, #ffe4e6, transparent 40%),
+                  radial-gradient(circle at 80% 30%, #e9d5ff, transparent 45%),
+                  linear-gradient(135deg, #fff7ed, #f1f5ff);
+      color: var(--text);
+    }
+    .card{
+      background: var(--card);
+      width:min(560px, 92%);
+      padding: 28px 22px;
+      border-radius: 22px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.12);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .heart{ font-size: 42px; margin-bottom: 8px; }
+    h1{ margin: 0 0 10px; font-size: 28px; letter-spacing:-.3px; }
+    p{ margin: 0 0 16px; font-size: 16px; color: var(--muted); }
+    .question{ margin: 8px 0 18px; font-size: 26px; }
+    .btns{
+      display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+      margin-top: 6px;
+    }
+    button{
+      border:0; border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 16px;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .yes{
+      background:#111827; color:#fff;
+      box-shadow: 0 10px 24px rgba(17,24,39,.22);
+    }
+    .yes:hover{ transform: translateY(-1px); }
+    .no{
+      background:#f1f5f9; color:#0f172a;
+    }
+    .sig{
+      margin-top: 18px;
+      font-size: 14px;
+      color: #64748b;
+    }
+    .note{
+      margin-top: 14px;
+      font-size: 13px;
+      color:#64748b;
+      min-height: 18px;
+    }
+    /* Make the runaway feel smooth */
+    #noBtn{
+      position: relative;
+      will-change: transform;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="heart">💗</div>
+    <h1>Hey Princess…</h1>
+    <p>I’ve got one important question 😌</p>
+    <div class="question" id="q">Will you be my Valentine?</div>
+
+    <div class="btns">
+      <button class="yes" id="yesBtn">Yes 💖</button>
+      <button class="no" id="noBtn">No 🙃</button>
+    </div>
+
+    <div class="sig">— Chi</div>
+    <div class="note" id="note"></div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const note = document.getElementById('note');
+    const q = document.getElementById('q');
+
+    function moveNo() {
+      // Random move but keep it reasonable so it stays near the card
+      const x = (Math.random() * 260) - 130; // -130 to +130
+      const y = (Math.random() * 160) - 80;  // -80 to +80
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      note.textContent = "Nice try 😌";
+    }
+
+    // Desktop hover
+    noBtn.addEventListener('mouseenter', moveNo);
+
+    // Mobile touch (tap/press)
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNo();
+    }, { passive: false });
+
+    // If they click anyway, still move
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveNo();
+    });
+
+    yesBtn.addEventListener('click', () => {
+      q.textContent = "YAYYY 😍💐";
+      note.textContent = "Screenshot this and send it to me 😏";
+      noBtn.style.display = "none";
+      yesBtn.textContent = "Best decision 💖";
+    });
+  </script>
+</body>
+</html>
+
